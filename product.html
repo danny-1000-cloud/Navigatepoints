@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marine Equipment Catalog | Navigation Points Technology</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="product.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <meta name="description" content="Browse our extensive catalog of Marine Navigation and Communication equipment.">
+    <meta property="og:title" content="Equipment Catalog | Navigation Points">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+    <style>
+        /* MODAL STYLES */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background-color: #fff;
+            margin: 5% auto;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 850px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        .modal-header { padding: 15px 20px; background: #001f3f; color: white; display: flex; justify-content: space-between; align-items: center; }
+        .close-modal { font-size: 30px; font-weight: bold; cursor: pointer; line-height: 1; }
+        .modal-body { display: grid; grid-template-columns: 1fr 1fr; padding: 25px; gap: 25px; }
+        .modal-img-box img { width: 100%; border-radius: 8px; max-height: 400px; object-fit: contain; }
+        .modal-info h2 { color: #001f3f; margin-bottom: 10px; font-size: 1.5rem; }
+        .modal-info p { line-height: 1.6; color: #333; margin-bottom: 25px; font-size: 15px; }
+        .catalog-card { cursor: pointer; }
+        @media (max-width: 768px) { .modal-body { grid-template-columns: 1fr; padding: 20px; } .modal-content { margin: 10% auto; } }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-header-bar">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <span class="nav-bold">NAVIGATION</span> POINTS
+                </a>
+            </div>
+            <button class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+        </div>
+        <ul class="nav-links" id="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="products.html" class="active-link">Products</a></li>
+            <li><a href="index.html#partners">Partners</a></li>
+            <li><a href="index.html#contact-us">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-hero">
+        <div class="container reveal">
+            <h1>Equipment Catalog</h1>
+            <p>Providing the world's most reliable marine electronics for safe voyages.</p>
+        </div>
+    </header>
+
+    <div class="filter-wrapper container reveal">
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-type="all">All Equipment</button>
+            <button class="filter-btn" data-type="radar">Radars</button>
+            <button class="filter-btn" data-type="comm">Communication</button>
+            <button class="filter-btn" data-type="ais">Marine AIS</button>
+            <button class="filter-btn" data-type="compass">Marine Compass</button>
+            <button class="filter-btn" data-type="gps">GPS & Chartplotter</button>
+        </div>
+    </div>
+
+    <section class="container product-catalog">
+        <div class="catalog-grid" id="product-container">
+            
+            <div class="product-item reveal" data-category="radar" onclick="openDetails('19-inch Marine Radar', 'The KR-1968H is a professional-grade 19-inch radar featuring advanced ARPA target tracking and a built-in AIS display, providing superior situational awareness in congested waters.', 'marin radar/19-inch Marine Radar with AIS Display - Target Tracking (ARPA) KR-1968H.png')">
+                <div class="catalog-card">
+                    <div class="card-img-box"><img src="marin radar/19-inch Marine Radar with AIS Display - Target Tracking (ARPA) KR-1968H.png" alt="Radar"></div>
+                    <div class="card-content">
+                        <span class="card-tag">Radar</span>
+                        <h3>19-inch Marine Radar</h3>
+                        <p>Radar with AIS Display - KR-1968H.</p>
+                        <a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-item reveal" data-category="radar" onclick="openDetails('Onwa Gm37', 'A complete replacement kit including the Gm37-Tec3640-2450-10 motor and main PCBA. Designed for seamless maintenance of ONWA radar systems.', 'marin radar/GM37-TEC3640-2450-10-ONWA-motor and main PCBA.png')">
+                <div class="catalog-card">
+                    <div class="card-img-box"><img src="marin radar/GM37-TEC3640-2450-10-ONWA-motor and main PCBA.png" alt="Radar" loading="lazy"></div>
+                    <div class="card-content">
+                        <span class="card-tag">Radar</span>
+                        <h3>Onwa Gm37</h3>
+                        <p>Motor and Main PCBA Assembly.</p>
+                        <a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-item reveal" data-category="radar" onclick="openDetails('KRA-1007_N', 'The Kra-1007W is a robust radome radar antenna providing 360-degree detection in a compact, weatherproof enclosure. Ideal for small to mid-sized vessels.', 'marin radar/KRA-1007_N - KRA -1007W Radome Radar Antenna.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="marin radar/KRA-1007_N - KRA -1007W Radome Radar Antenna.jpg" alt="Radar" loading="lazy"></div><div class="card-content"><h3>KRA-1007_N</h3><p>Radome Radar Antenna</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="radar" onclick="openDetails('LR-M1831L', 'The MK2 Marine Radar system offers high-resolution target separation and long-range detection for reliable navigation in all weather conditions.', 'marin radar/LR-M1831L MK2 Marine Radar.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="marin radar/LR-M1831L MK2 Marine Radar.jpg" alt="Radar" loading="lazy"></div><div class="card-content"><h3>LR-M1831L</h3><p>MK2 Marine Radar System</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="radar" onclick="openDetails('Onwa KR-1238', 'A heavy-duty marine radar solution (KR-1238/KR-1268) featuring an intuitive interface and high-power output for deep-sea operations.', 'marin radar/ONWA KR-1238 - KR-1268 marine radar.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="marin radar/ONWA KR-1238 - KR-1268 marine radar.jpg" alt="Radar" loading="lazy"></div><div class="card-content"><h3>Onwa KR-1238</h3><p>Professional Marine Radar</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="radar" onclick="openDetails('SIMRAD-Halo 20', 'Compact 20-inch radome radar with pulse compression technology. Delivers high-quality short, mid, and long-range detection simultaneously.', 'marin radar/SIMRAD-HALO-20-Radom Radar Antenna.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="marin radar/SIMRAD-HALO-20-Radom Radar Antenna.jpg" alt="Radar" loading="lazy"></div><div class="card-content"><h3>SIMRAD-Halo 20</h3><p>Pulse Compression Radome</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="radar" onclick="openDetails('Onwa 10.4 inch', 'The KR-1008 features a brilliant 10.4-inch color LCD, offering clear target visualization and easy integration with existing bridge electronics.', 'assets/onwa 10.4 inch Marine Radar KR-1008.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="assets/onwa 10.4 inch Marine Radar KR-1008.jpg" alt="Radar" loading="lazy"></div><div class="card-content"><h3>Onwa 10.4 inch</h3><p>Marine Radar KR-1008</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="radar" onclick="openDetails('Marine LCD Monitor', 'High-visibility color LCD monitors (HM-2617/19/24) specifically designed for radar and fish finder displays in high-glare environments.', 'assets/Marine Color LCD Monitor for radar fish finder  Model HM-2617 HM2619HM2624.png')">
+                <div class="catalog-card"><div class="card-img-box"><img src="assets/Marine Color LCD Monitor for radar fish finder  Model HM-2617 HM2619HM2624.png" alt="Radar" loading="lazy"></div><div class="card-content"><h3>Marine Color LCD</h3><p>Radar & Fish Finder Monitor</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="radar" onclick="openDetails('Onwa KRA-4001', 'High-performance Open-Array Radar Antenna. Offers superior range and target discrimination compared to standard radome units.', 'assets/KRA-4001-KRA-3002-2 Onwa Open-Array Radar Antenna.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="assets/KRA-4001-KRA-3002-2 Onwa Open-Array Radar Antenna.jpg" alt="Radar" loading="lazy"></div><div class="card-content"><h3>Onwa KRA-4001</h3><p>Open-Array Radar Antenna</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="comm" onclick="openDetails('AIS Antenna', 'A 22cm high-gain AIS antenna (FA-3-162M-22) designed for reliable signal reception and transmission in the maritime VHF band.', 'marine radio/22cm-ais-antenna 22cm FA-3- 162M-22.jpg')">
+                <div class="catalog-card">
+                    <div class="card-img-box"><img src="marine radio/22cm-ais-antenna 22cm FA-3- 162M-22.jpg" alt="COMM" loading="lazy"></div>
+                    <div class="card-content">
+                        <span class="card-tag">Communication</span>
+                        <h3>AIS Antenna</h3>
+                        <p>22cm High-Gain VHF Antenna</p>
+                        <a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-item reveal" data-category="comm" onclick="openDetails('GMDSS HX-2000', 'Class A DSC VHF Radio fully compliant with GMDSS requirements. Includes built-in radiotelephone for professional distress and safety signaling.', 'marine radio/GMDSS HX-2000 VHF Radio with DSC and radiotelephone (class A DSC).jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="marine radio/GMDSS HX-2000 VHF Radio with DSC and radiotelephone (class A DSC).jpg" alt="Radio" loading="lazy"></div><div class="card-content"><h3>GMDSS HX-2000</h3><p>Class A DSC VHF Radio</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="comm" onclick="openDetails('GX1410-600', 'Standard Horizon fixed mount VHF radio. A compact, ultra-reliable communication unit perfect for small bridge consoles.', 'marine radio/GX1410-600 Standard Horizon Fixed mount VHF Radio.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="marine radio/GX1410-600 Standard Horizon Fixed mount VHF Radio.jpg" alt="Radio" loading="lazy"></div><div class="card-content"><h3>GX1410-600</h3><p>Fixed Mount VHF Radio</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="comm" onclick="openDetails('Hytera HP785', 'State-of-the-art Professional DMR and Analogue Radio. Features crystal-clear audio and a rugged design for heavy-duty maritime use.', 'marine radio/Hytera HP785 Professional DMR and Analogue Radio.png')">
+                <div class="catalog-card"><div class="card-img-box"><img src="marine radio/Hytera HP785 Professional DMR and Analogue Radio.png" alt="Radio" loading="lazy"></div><div class="card-content"><h3>Hytera HP785</h3><p>Professional DMR Handheld</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="comm" onclick="openDetails('Router', 'High-speed Km-Router offering both Wi-Fi and Ethernet connectivity. Built to withstand marine environments while providing stable network distribution.', 'marin radar/km-Router- WI-FI and Ethernet Router.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="marin radar/km-Router- WI-FI and Ethernet Router.jpg" alt="Radio" loading="lazy"></div><div class="card-content"><h3>Router</h3><p>Km-Router WI-FI & Ethernet</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="comm" onclick="openDetails('IC-M412', 'Icom IC-M412 VHF Marine Transceiver. Known for its durable build and clear communication, providing essential ship-to-shore safety.', 'marine radio/IC-M412 VHF Marine Transceiver.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="marine radio/IC-M412 VHF Marine Transceiver.jpg" alt="Radio" loading="lazy"></div><div class="card-content"><h3>IC-M412</h3><p>Icom VHF Transceiver</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="comm" onclick="openDetails('MF-HF SSB', 'Wide-band MF-HF SSB antenna designed for long-range communication. Engineered to maintain signal integrity over global distances.', 'marine radio/MF-HF SSB Wide band Antenna.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="marine radio/MF-HF SSB Wide band Antenna.jpg" alt="Radio" loading="lazy"></div><div class="card-content"><h3>MF-HF SSB</h3><p>Wide-band SSB Antenna</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="comm" onclick="openDetails('NVR-3000 VHF', 'Professional Class A VHF radio system. Built for high-reliability distress alerting and ship coordination under GMDSS standards.', 'marine radio/NVR-3000 VHF RADIO (CLASS A).jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="marine radio/NVR-3000 VHF RADIO (CLASS A).jpg" alt="Radio" loading="lazy"></div><div class="card-content"><h3>NVR-3000 VHF</h3><p>Class A GMDSS Radio</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="comm" onclick="openDetails('HX-2000-VHF', 'A 500-series HX-2000 VHF radio featuring Class A DSC. Essential for large vessels requiring standardized safety communications.', 'assets/HX-2000-vhf-radio-dsc-class-A-500-1.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="assets/HX-2000-vhf-radio-dsc-class-A-500-1.jpg" alt="Radio" loading="lazy"></div><div class="card-content"><h3>HX-2000-VHF</h3><p>Class A DSC 500-Series</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="comm" onclick="openDetails('Alpha-40s', 'Portable VHF telephone designed for handheld use during emergency operations or crew-to-crew communication on deck.', 'assets/alpha-40s-portable VHF Telephone.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="assets/alpha-40s-portable VHF Telephone.jpg" alt="Radio" loading="lazy"></div><div class="card-content"><h3>Alpha-40s</h3><p>Portable VHF Telephone</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="comm" onclick="openDetails('CY-VH01', 'High-durability two-way radio (500-size). Waterproof and shockproof, ensuring clear communication in extreme weather conditions.', 'assets/CY-VH01-two-way-radio-500size.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="assets/CY-VH01-two-way-radio-500size.jpg" alt="Radio" loading="lazy"></div><div class="card-content"><h3>CY-VH01-two-way</h3><p>Rugged Two-way Radio</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="ais" onclick="openDetails('Marine AIS', 'The RS-109M is a professional AIS tracking buoy. Ideal for tracking fishing gear or marking maritime boundaries via AIS signal.', 'ais/Marine AIS buoy RS-109M.jpg')">
+                <div class="catalog-card">
+                    <div class="card-img-box"><img src="ais/Marine AIS buoy RS-109M.jpg" alt="Radar" loading="lazy"></div>
+                    <div class="card-content">
+                        <span class="card-tag">AIS</span>
+                        <h3>Marine AIS</h3>
+                        <p>AIS Tracking Buoy RS-109M</p>
+                        <a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-item reveal" data-category="ais" onclick="openDetails('AIS Pilot plug', 'Standardized interface for maritime pilots to connect their laptops directly to the vessel\'s AIS system for safe navigation.', 'ais/ais-pilot-plug-.png')">
+                <div class="catalog-card"><div class="card-img-box"><img src="ais/ais-pilot-plug-.png" alt="Radar" loading="lazy"></div><div class="card-content"><h3>AIS Pilot plug</h3><p>Universal Pilot Interface</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="ais" onclick="openDetails('Shakespeare Marine VHF', 'High-performance Shakespeare VHF antenna specifically optimized for AIS signal frequencies, providing long-range data tracking.', 'ais/shakespeare Marine VHF antenna.png')">
+                <div class="catalog-card"><div class="card-img-box"><img src="ais/shakespeare Marine VHF antenna.png" alt="Radar" loading="lazy"></div><div class="card-content"><h3>Shakespeare VHF</h3><p>AIS-Optimized Antenna</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="ais" onclick="openDetails('Antenna Splitter', 'Allows a single VHF antenna to be shared between your VHF radio and AIS transponder without signal loss or interference.', 'ais/VHF-AIS-Antenna-Splitter.png')">
+                <div class="catalog-card"><div class="card-img-box"><img src="ais/VHF-AIS-Antenna-Splitter.png" alt="Radar" loading="lazy"></div><div class="card-content"><h3>VHF-AIS-Antenna</h3><p>VHF/AIS Antenna Splitter</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="ais" onclick="openDetails('Ais-Pilot-Plug Wall', 'A 500-series wall-mounted AIS pilot plug assembly for a permanent and clean bridge installation.', 'assets/ais-pilot-plug-wall-mount-500-1.png')">
+                <div class="catalog-card"><div class="card-img-box"><img src="assets/ais-pilot-plug-wall-mount-500-1.png" alt="Radar" loading="lazy"></div><div class="card-content"><h3>Ais-Pilot</h3><p>Wall Mount 500-Series</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="ais" onclick="openDetails('Marine GPS Navigator', 'The HP-528A is a combined GPS navigator and AIS transponder, providing accurate positioning and collision avoidance in one display.', 'assets/marine-gps-navigator-with-ais-HP-528A-pic1.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="assets/marine-gps-navigator-with-ais-HP-528A-pic1.jpg" alt="Radar" loading="lazy"></div><div class="card-content"><h3>Marine-GPS</h3><p>Navigator with AIS HP-528A</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="ais" onclick="openDetails('Marine Class B+', 'The HA-102 is a Class B+ AIS transponder, offering higher transmission power and frequency for recreational and small commercial vessels.', 'assets/Marine Class B+ AIS Transponder HA-102.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="assets/Marine Class B+ AIS Transponder HA-102.jpg" alt="Radar" loading="lazy"></div><div class="card-content"><h3>Marine Class B+</h3><p>AIS Transponder HA-102</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="ais" onclick="openDetails('NSI-1000 Class A', 'Professional Class A AIS transponder built for international shipping. Meets all IMO/SOLAS standards for vessel identification.', 'assets/NSI-1000-Class A AIS Transponder.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="assets/NSI-1000-Class A AIS Transponder.jpg" alt="Radar" loading="lazy"></div><div class="card-content"><h3>NSI-1000 Class A</h3><p>SOLAS AIS Transponder</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="ais" onclick="openDetails('HAR-100 AIS Receiver', 'High-sensitivity AIS receiver (768x768 display compatible). Designed for vessels that only require incoming traffic monitoring.', 'assets/HAR-100-AIS-Receiver-500-2-768x768.png')">
+                <div class="catalog-card"><div class="card-img-box"><img src="assets/HAR-100-AIS-Receiver-500-2-768x768.png" alt="Radar" loading="lazy"></div><div class="card-content"><h3>HAR-100 Receiver</h3><p>Dedicated AIS Receiver</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="compass" onclick="openDetails('19-F Bearing Repeater', 'A high-precision bearing repeater compass designed to mirror heading data from the master gyro for easy bridge-wing navigation.', 'compass/19-F Bearing Repeater Compass.png')">
+                <div class="catalog-card">
+                    <div class="card-img-box"><img src="compass/19-F Bearing Repeater Compass.png" alt="Compass" loading="lazy"></div>
+                    <div class="card-content">
+                        <span class="card-tag">Compass</span>
+                        <h3>19-F Bearing</h3>
+                        <p>19-F Bearing Repeater Compass</p>
+                        <a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-item reveal" data-category="compass" onclick="openDetails('Automatic Heading Tracking', 'Advanced tracking compass that automatically aligns with the vessel\'s heading, providing real-time data to autopilot and radar systems.', 'compass/Automatic Heading Tracking Compass.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="compass/Automatic Heading Tracking Compass.jpg" alt="Radar" loading="lazy"></div><div class="card-content"><h3>Automatic Heading</h3><p>Heading Tracking Compass</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="compass" onclick="openDetails('CF-3 Heading Repeater', 'The CF-3 is a digital heading repeater providing accurate, lag-free heading information across multiple bridge stations.', 'compass/CF-3 Heading Repeater Compass.png')">
+                <div class="catalog-card"><div class="card-img-box"><img src="compass/CF-3 Heading Repeater Compass.png" alt="Radar" loading="lazy"></div><div class="card-content"><h3>CF-3 Repeater</h3><p>CF-3 Heading Repeater</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="compass" onclick="openDetails('HY-200 Transmitter', 'Interface box used to transmit precise heading data from magnetic or gyro compasses to NMEA-compatible bridge equipment.', 'compass/HY-200 Heading transmitter box.png')">
+                <div class="catalog-card"><div class="card-img-box"><img src="compass/HY-200 Heading transmitter box.png" alt="Radar" loading="lazy"></div><div class="card-content"><h3>HY-200 Box</h3><p>Heading Transmitter Box</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="compass" onclick="openDetails('IMPA330211 Magnetic', 'Traditional 100mm magnetic compass. Reliable, fail-safe navigation equipment that requires no power to operate.', 'compass/IMPA330211-100mm- magnetic compass.png')">
+                <div class="catalog-card"><div class="card-img-box"><img src="compass/IMPA330211-100mm- magnetic compass.png" alt="Radar" loading="lazy"></div><div class="card-content"><h3>IMPA330211</h3><p>100mm Magnetic Compass</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+                             
+            <div class="product-item reveal" data-category="compass" onclick="openDetails('KEC-30G-MK2', 'The KEC-30G-MK2 is a sophisticated digital electronic compass featuring integrated GPS for ultimate heading accuracy.', 'compass/KEC-30G-MK2- Digital Electronic Compass with GPS.png')">
+                <div class="catalog-card"><div class="card-img-box"><img src="compass/KEC-30G-MK2- Digital Electronic Compass with GPS.png" alt="Radar" loading="lazy"></div><div class="card-content"><h3>KEC-30G-MK2</h3><p>Digital GPS Compass</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="compass" onclick="openDetails('Marinelite SAG-9000', 'Class A AIS transponder with integrated heading and positioning sensors for comprehensive maritime safety.', 'compass/Marinelite SAG-9000 class-A-AIS Transponder.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="compass/Marinelite SAG-9000 class-A-AIS Transponder.jpg" alt="Radar" loading="lazy"></div><div class="card-content"><h3>SAG-9000</h3><p>Class-A AIS Transponder</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="compass" onclick="openDetails('KEC-70G', 'The ONWA KEC-70G is a multi-purpose digital compass designed for precision and durability in commercial maritime environments.', 'compass/ONWA Digital Compass KEC-70G.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="compass/ONWA Digital Compass KEC-70G.jpg" alt="Radar" loading="lazy"></div><div class="card-content"><h3>KEC-70G</h3><p>ONWA Digital Compass</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="compass" onclick="openDetails('SX-3 Digital', 'A modern digital heading repeater (SX-3) that provides a large, high-visibility display for reading ship\'s heading from across the bridge.', 'compass/SX-3 Digital Heading compass Repeater.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="compass/SX-3 Digital Heading compass Repeater.jpg" alt="Radar" loading="lazy"></div><div class="card-content"><h3>SX-3 Digital</h3><p>Heading Repeater Compass</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="compass" onclick="openDetails('CPQ-100-Marine', 'Traditional 500-series marine compass. Robustly built to withstand constant motion and provide reliable magnetic heading data.', 'assets/CPQ-100-Marine compass-500-2.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="assets/CPQ-100-Marine compass-500-2.jpg" alt="Radar" loading="lazy"></div><div class="card-content"><h3>CPQ-100-Marine</h3><p>500-Series Marine Compass</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+            <div class="product-item reveal" data-category="gps" onclick="openDetails('Marine GPS Glonass Beidou Antenna', 'High-precision triple-system antenna supporting GPS, GLONASS, and Beidou constellations for rock-solid positioning even in challenging maritime environments.', 'gps plotter/Marine GPS Glonass Beidou Antenna.jpg')">
+                <div class="catalog-card">
+                    <div class="card-img-box"><img src="gps plotter/Marine GPS Glonass Beidou Antenna.jpg" alt="GPS Antenna" loading="lazy"></div>
+                    <div class="card-content">
+                        <span class="card-tag">GPS</span>
+                        <h3>Multi-GNSS Antenna</h3>
+                        <p>Glonass & Beidou Support</p>
+                        <a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-item reveal" data-category="gps" onclick="openDetails('ONWA 7-inch K-Combo7', 'A versatile 7-inch chartplotter and fish finder combo. Features a high-brightness display and advanced sonar technology for accurate bottom tracking.', 'gps plotter/ONWA 7inch marine gps chartplotter combo with Fish Finder K-Combo7.jpg')">
+                <div class="catalog-card">
+                    <div class="card-img-box"><img src="gps plotter/ONWA 7inch marine gps chartplotter combo with Fish Finder K-Combo7.jpg" alt="K-Combo7" loading="lazy"></div>
+                    <div class="card-content">
+                        <span class="card-tag">GPS</span>
+                        <h3>ONWA K-Combo7</h3>
+                        <p>7-inch Plotter & Fish Finder</p>
+                        <a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-item reveal" data-category="gps" onclick="openDetails('ONWA 12-inch KP-1299', 'Large 12-inch high-resolution chartplotter designed for professional bridge use. Supports detailed C-Map integration and rapid route planning.', 'gps plotter/ONWA 12inch Marine GPS Chartplotter KP-1299.png')">
+                <div class="catalog-card">
+                    <div class="card-img-box"><img src="gps plotter/ONWA 12inch Marine GPS Chartplotter KP-1299.png" alt="KP-1299" loading="lazy"></div>
+                    <div class="card-content">
+                        <span class="card-tag">GPS</span>
+                        <h3>ONWA KP-1299</h3>
+                        <p>12-inch Professional Plotter</p>
+                        <a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-item reveal" data-category="gps" onclick="openDetails('ONWA K-ProVision Series', 'Advanced CHIRP Fishfinder technology provides superior target separation and deep-water penetration for serious commercial and sport fishing.', 'gps plotter/ONWA K-ProVision Series GPS CHIRP Fishfinder.png')">
+                <div class="catalog-card">
+                    <div class="card-img-box"><img src="gps plotter/ONWA K-ProVision Series GPS CHIRP Fishfinder.png" alt="K-ProVision" loading="lazy"></div>
+                    <div class="card-content">
+                        <span class="card-tag">GPS</span>
+                        <h3>K-ProVision Series</h3>
+                        <p>GPS CHIRP Fishfinder</p>
+                        <a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-item reveal" data-category="gps" onclick="openDetails('ONWA KP-1299C', 'A dual-purpose 12-inch display combining a precision GPS chartplotter with a high-performance Echo Sounder for simultaneous navigation and depth monitoring.', 'gps plotter/ONWA Marine 12inch GPS chartplotter with Echo Sounder KP-1299C.png')">
+                <div class="catalog-card">
+                    <div class="card-img-box"><img src="gps plotter/ONWA Marine 12inch GPS chartplotter with Echo Sounder KP-1299C.png" alt="KP-1299C" loading="lazy"></div>
+                    <div class="card-content">
+                        <span class="card-tag">GPS</span>
+                        <h3>ONWA KP-1299C</h3>
+                        <p>Plotter with Echo Sounder</p>
+                        <a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-item reveal" data-category="gps" onclick="openDetails('ONWA AIS Combo Plotter', 'The ultimate safety and navigation hub: combines a GPS Chartplotter, Fish Finder, and a built-in AIS Transponder to see and be seen by other vessels.', 'gps plotter/ONWA Marine GPS chartplotter combo with Fish Finder AIS Transponder.jpg')">
+                <div class="catalog-card">
+                    <div class="card-img-box"><img src="gps plotter/ONWA Marine GPS chartplotter combo with Fish Finder AIS Transponder.jpg" alt="AIS Combo" loading="lazy"></div>
+                    <div class="card-content">
+                        <span class="card-tag">GPS</span>
+                        <h3>AIS Combo Plotter</h3>
+                        <p>GPS/Sonar/AIS All-in-One</p>
+                        <a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-item reveal" data-category="gps" onclick="openDetails('ONWA KP-128', 'Reliable and rugged marine GPS navigator. Known for its ease of use, clear waypoint management, and high-sensitivity receiver.', 'gps plotter/onwa marine gps navigator KP-128.jpg')">
+                <div class="catalog-card">
+                    <div class="card-img-box"><img src="gps plotter/onwa marine gps navigator KP-128.jpg" alt="KP-128" loading="lazy"></div>
+                    <div class="card-content">
+                        <span class="card-tag">GPS</span>
+                        <h3>ONWA KP-128</h3>
+                        <p>Marine GPS Navigator</p>
+                        <a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-item reveal" data-category="gps" onclick="openDetails('ONWA KM-Series Update', 'The latest KM-8 and KM-12 Series updates offer lightning-fast processor speeds, improved touch responsiveness, and enhanced marine mapping.', 'gps plotter/ONWA marine Update KM-8 and KM-12 Series.png')">
+                <div class="catalog-card">
+                    <div class="card-img-box"><img src="gps plotter/ONWA marine Update KM-8 and KM-12 Series.png" alt="KM Series" loading="lazy"></div>
+                    <div class="card-content">
+                        <span class="card-tag">GPS</span>
+                        <h3>KM-8 / KM-12 Series</h3>
+                        <p>New Series Performance Update</p>
+                        <a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-item reveal" data-category="gps" onclick="openDetails('A-TD254B Transducer', 'Precision marine transducer designed for high-resolution depth and temperature readings, integrating with AIS and sonar systems.', 'ais/A-TD254B transducer.jpg')">
+                <div class="catalog-card"><div class="card-img-box"><img src="ais/A-TD254B transducer.jpg" alt="Gps" loading="lazy"></div><div class="card-content"><h3>A-TD254B</h3><p>Precision Transducer</p><a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a></div></div>
+            </div>
+
+
+            <div class="product-item reveal" data-category="gps" onclick="openDetails('ONWA KP-25/27/29 Series', 'The newest generation of compact GPS chartplotters. Offers modern interfaces and slim-bezel designs for space-efficient bridge consoles.', 'gps plotter/ONWA new GPS Chartplotter KP-25 and KP-27 KP-29 series.jpg')">
+                <div class="catalog-card">
+                    <div class="card-img-box"><img src="gps plotter/ONWA new GPS Chartplotter KP-25 and KP-27 KP-29 series.jpg" alt="KP Series" loading="lazy"></div>
+                    <div class="card-content">
+                        <span class="card-tag">GPS</span>
+                        <h3>KP-25/27/29 Series</h3>
+                        <p>Next-Gen Chartplotters</p>
+                        <a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-item reveal" data-category="gps" onclick="openDetails('Xinuo XF-1069GF', 'A professional 10-inch chartplotter featuring an integrated high-power fish finder. Optimized for high-speed data processing and clear underwater imaging.', 'gps plotter/Xinuo 10inch Marine GPS chartplotter with Fish Finder XF-1069GF.jpg')">
+                <div class="catalog-card">
+                    <div class="card-img-box"><img src="gps plotter/Xinuo 10inch Marine GPS chartplotter with Fish Finder XF-1069GF.jpg" alt="XF-1069GF" loading="lazy"></div>
+                    <div class="card-content">
+                        <span class="card-tag">GPS</span>
+                        <h3>Xinuo XF-1069GF</h3>
+                        <p>10-inch Plotter & Fish Finder</p>
+                        <a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-item reveal" data-category="gps" onclick="openDetails('Xinuo HM-5900 Series', 'High-end navigation suite with a built-in Class B AIS transponder. Ideal for commercial vessels requiring integrated positioning and traffic monitoring.', 'gps plotter/Xinuo HM-5900 Series GPS chartplotter with Class B AIS transponder.jpg')">
+                <div class="catalog-card">
+                    <div class="card-img-box"><img src="gps plotter/Xinuo HM-5900 Series GPS chartplotter with Class B AIS transponder.jpg" alt="HM-5900" loading="lazy"></div>
+                    <div class="card-content">
+                        <span class="card-tag">GPS</span>
+                        <h3>Xinuo HM-5900</h3>
+                        <p>AIS Integrated Chartplotter</p>
+                        <a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-item reveal" data-category="gps" onclick="openDetails('Xinuo XN60 MFD', 'A 10.1-inch Multi-Function Display (MFD) that acts as the brain of your vessel. Connects radar, sonar, and navigation data into one sleek interface.', 'gps plotter/Xinuo XN60 10.1 Multi-Function Display.jpg')">
+                <div class="catalog-card">
+                    <div class="card-img-box"><img src="gps plotter/Xinuo XN60 10.1 Multi-Function Display.jpg" alt="XN60 MFD" loading="lazy"></div>
+                    <div class="card-content">
+                        <span class="card-tag">GPS</span>
+                        <h3>Xinuo XN60</h3>
+                        <p>10.1 Multi-Function Display</p>
+                        <a href="https://wa.me/2348060937505" class="btn-whatsapp" onclick="event.stopPropagation()">Request Item</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="productDetailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span style="font-weight: bold; letter-spacing: 1px;">PRODUCT SPECIFICATIONS</span>
+                <span class="close-modal" onclick="closeDetails()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="modal-img-box">
+                    <img id="modalImg" src="" alt="Product Detail View">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modalTitle">Product Name</h2>
+                    <p id="modalDesc">Explanation goes here...</p>
+                    <a id="modalWALink" href="#" class="btn-whatsapp">Enquire on WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-flex">
+            <div class="footer-info">
+                <h3>Contact Us</h3>
+                <p>26, Alhaja Idowu Sanni Str, Okota, Lagos Nigeria.</p>
+                <p>+234 806 093 7505</p>
+            </div>
+            <div class="footer-logo">
+                <p>NAVIGATION POINTS TECHNOLOGY</p>
+                <small>BN: 8655148</small>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; <span class="current-year"></span> Navigation Points Technology. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // MODAL LOGIC
+        function openDetails(name, desc, img) {
+            document.getElementById('modalTitle').innerText = name;
+            document.getElementById('modalDesc').innerText = desc;
+            document.getElementById('modalImg').src = img;
+            
+            // Build unique WhatsApp link
+            const waText = encodeURIComponent("Hello Navigation Points, I am interested in more details for: " + name);
+            document.getElementById('modalWALink').href = "https://wa.me/2348060937505?text=" + waText;
+            
+            document.getElementById('productDetailModal').style.display = 'block';
+        }
+
+        function closeDetails() {
+            document.getElementById('productDetailModal').style.display = 'none';
+        }
+
+        // Close on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('productDetailModal');
+            if (event.target == modal) { closeDetails(); }
+        }
+
+        // Filtering Logic
+        const buttons = document.querySelectorAll('.filter-btn');
+        const items = document.querySelectorAll('.product-item');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                buttons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const type = btn.getAttribute('data-type');
+                items.forEach(item => {
+                    if(type === 'all' || item.getAttribute('data-category') === type) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Set Current Year
+        document.querySelector('.current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
